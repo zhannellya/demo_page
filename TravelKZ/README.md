@@ -136,4 +136,4 @@ com.example.travelkz
 - Чат (demo автожауаптар)
 - Пікірлер (тек аяқталған броньнан кейін)
 - Профиль, баптаулар, light/dark theme
-- Қазақ / орыс / ағылшын тілдері
+- Қазақ / орыс / ағылшын тілдері (string resources: `values/`, `values-kk/`, `values-ru/`, `values-en/`)
