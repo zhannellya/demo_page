@@ -30,7 +30,9 @@ android {
 
         buildConfigField("String", "MAPS_API_KEY", "\"${mapsApiKey.replace("\"", "\\\"")}\"")
         buildConfigField("Boolean", "HAS_GOOGLE_SERVICES", "${googleServicesFile.exists()}")
-        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey.ifBlank { "DEMO_MAPS_KEY" }
+        if (mapsApiKey.isNotBlank()) {
+            resValue("string", "google_maps_key", mapsApiKey)
+        }
     }
 
     buildTypes {
