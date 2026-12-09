@@ -204,4 +204,6 @@
     <string name="adult_count">Ересектер саны</string>
     <string name="child_count">Балалар саны</string>
     <string name="calculate">Есептеу</string>
+    <string name="google_maps_key" translatable="false">DEMO_MAPS_KEY</string>
 </resources>
+
