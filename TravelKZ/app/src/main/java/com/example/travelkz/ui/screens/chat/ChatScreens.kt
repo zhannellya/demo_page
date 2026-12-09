@@ -94,7 +94,7 @@ fun ChatListScreen(userId: String, onChat: (String) -> Unit, onSupport: () -> Un
 }
 
 @Composable
-fun ChatScreen(chatId: String, onBack: () -> Unit) {
+fun ChatScreen(chatId: String, onBack: () -> Unit, isManager: Boolean = false) {
     val strings = LocalStrings.current
     val container = LocalAppContainer.current
     val messages by container.chatRepository.observeMessages(chatId).collectAsStateWithLifecycle(emptyList())
@@ -105,7 +105,10 @@ fun ChatScreen(chatId: String, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
-            scope.launch { container.chatRepository.sendUserMessage(chatId, "", it.toString(), tourId) }
+            scope.launch {
+                if (isManager) container.chatRepository.sendManagerMessage(chatId, "", it.toString())
+                else container.chatRepository.sendUserMessage(chatId, "", it.toString(), tourId)
+            }
         }
     }
     LaunchedEffect(chatId) {
@@ -140,7 +143,10 @@ fun ChatScreen(chatId: String, onBack: () -> Unit) {
                 val body = text.trim()
                 if (body.isNotEmpty()) {
                     text = ""
-                    scope.launch { container.chatRepository.sendUserMessage(chatId, body, tourId = tourId) }
+                    scope.launch {
+                        if (isManager) container.chatRepository.sendManagerMessage(chatId, body)
+                        else container.chatRepository.sendUserMessage(chatId, body, tourId = tourId)
+                    }
                 }
             }) { Icon(Icons.Outlined.Send, contentDescription = strings.send) }
         }

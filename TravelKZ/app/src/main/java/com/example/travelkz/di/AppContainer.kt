@@ -21,7 +21,7 @@ class AppContainer(context: Context) {
     val prefs = PreferencesDataStore(appContext)
     val firebaseProvider = FirebaseProvider(appContext)
     val paymentService = DemoPaymentService()
-    val tourRepository = TourRepository()
+    val tourRepository = TourRepository(database.customTourDao())
     val authRepository = AuthRepository(database.userDao(), prefs, firebaseProvider)
     val favoriteRepository = FavoriteRepository(RoomFavoriteDataSource(database.favoriteDao()))
     val bookingRepository = BookingRepository(

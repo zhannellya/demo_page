@@ -204,6 +204,20 @@
     <string name="adult_count">Ересектер саны</string>
     <string name="child_count">Балалар саны</string>
     <string name="calculate">Есептеу</string>
+    <string name="admin_panel">Әкімші панелі</string>
+    <string name="add_tour">Тур қосу</string>
+    <string name="admin_chats">Клиент чаттары</string>
+    <string name="save_tour">Турды сақтау</string>
+    <string name="pick_calendar_date">Күнтізбеден күн таңдау</string>
+    <string name="photo_attached">Фото қосылды</string>
+    <string name="manage_tours">Турларды басқару</string>
+    <string name="days_count_label">Күн саны</string>
+    <string name="latitude_label">Ендік</string>
+    <string name="longitude_label">Бойлық</string>
+    <string name="add_image">Галереядан фото қосу</string>
+    <string name="date_until_2027">Күнді 2027 жылдың соңына дейін таңдауға болады</string>
+    <string name="admin_role">Әкімші</string>
+    <string name="all_conversations">Барлық әңгімелер</string>
     <string name="google_maps_key" translatable="false">DEMO_MAPS_KEY</string>
 </resources>
 

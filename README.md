@@ -4,6 +4,6 @@
 
 Android Studio-да **`TravelKZ/`** қалтасын ашыңыз. minSdk 24.
 
-Demo аккаунт: `demo@travelkz.kz` / `123456`
+Әкімші: `admin@travelkz.kz` / `TkzAdm#2027!Kz` (README ішінде толығырақ)
 
 Толығырақ: [`TravelKZ/README.md`](TravelKZ/README.md)

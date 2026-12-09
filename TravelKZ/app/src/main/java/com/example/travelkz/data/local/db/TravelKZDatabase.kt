@@ -14,9 +14,10 @@ import androidx.room.RoomDatabase
         ChatEntity::class,
         MessageEntity::class,
         ReviewEntity::class,
-        NotificationEntity::class
+        NotificationEntity::class,
+        CustomTourEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class TravelKZDatabase : RoomDatabase() {
@@ -28,6 +29,7 @@ abstract class TravelKZDatabase : RoomDatabase() {
     abstract fun messageDao(): MessageDao
     abstract fun reviewDao(): ReviewDao
     abstract fun notificationDao(): NotificationDao
+    abstract fun customTourDao(): CustomTourDao
 
     companion object {
         fun create(context: Context): TravelKZDatabase {
@@ -35,7 +37,9 @@ abstract class TravelKZDatabase : RoomDatabase() {
                 context.applicationContext,
                 TravelKZDatabase::class.java,
                 "travelkz.db"
-            ).fallbackToDestructiveMigration().build()
+            ).fallbackToDestructiveMigration()
+                .allowMainThreadQueries()
+                .build()
         }
     }
 }

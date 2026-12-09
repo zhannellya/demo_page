@@ -204,4 +204,18 @@
     <string name="adult_count">Число взрослых</string>
     <string name="child_count">Число детей</string>
     <string name="calculate">Рассчитать</string>
+    <string name="admin_panel">Панель администратора</string>
+    <string name="add_tour">Добавить тур</string>
+    <string name="admin_chats">Чаты клиентов</string>
+    <string name="save_tour">Сохранить тур</string>
+    <string name="pick_calendar_date">Выбрать дату в календаре</string>
+    <string name="photo_attached">Фото добавлено</string>
+    <string name="manage_tours">Управление турами</string>
+    <string name="days_count_label">Число дней</string>
+    <string name="latitude_label">Широта</string>
+    <string name="longitude_label">Долгота</string>
+    <string name="add_image">Добавить фото из галереи</string>
+    <string name="date_until_2027">Дату можно выбрать до конца 2027 года</string>
+    <string name="admin_role">Администратор</string>
+    <string name="all_conversations">Все диалоги</string>
 </resources>

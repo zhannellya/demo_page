@@ -15,7 +15,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.travelkz.di.LocalAppContainer
+import com.example.travelkz.ui.components.TravelKZAdminBottomBar
 import com.example.travelkz.ui.components.TravelKZBottomBar
+import com.example.travelkz.ui.screens.admin.AdminAddTourScreen
+import com.example.travelkz.ui.screens.admin.AdminChatListScreen
+import com.example.travelkz.ui.screens.admin.AdminHomeScreen
 import com.example.travelkz.ui.screens.auth.ForgotPasswordScreen
 import com.example.travelkz.ui.screens.auth.LoginScreen
 import com.example.travelkz.ui.screens.auth.RegisterScreen
@@ -49,7 +53,12 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route.orEmpty()
-    val showBottomBar = Routes.mainTabs.any { currentRoute.startsWith(it) }
+    val isAdmin = session.user?.isAdmin == true
+    val showBottomBar = if (isAdmin) {
+        Routes.adminTabs.any { currentRoute.startsWith(it) }
+    } else {
+        Routes.mainTabs.any { currentRoute.startsWith(it) }
+    }
     val userId = session.user?.id.orEmpty()
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
@@ -62,14 +71,11 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
         }
     }
 
-    fun afterLogin() {
+    fun afterLogin(isAdminUser: Boolean = session.user?.isAdmin == true) {
         session.user?.id?.let { id ->
-            scope.launch {
-                container.bookingRepository.seedCompletedIfNeeded(id)
-                sessionViewModel.onLoggedIn(id)
-            }
+            scope.launch { sessionViewModel.onLoggedIn(id) }
         }
-        navController.navigate(Routes.HOME) {
+        navController.navigate(if (isAdminUser) Routes.ADMIN_HOME else Routes.HOME) {
             popUpTo(Routes.SPLASH) { inclusive = true }
         }
     }
@@ -77,12 +83,27 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
-                val selected = when {
-                    currentRoute.startsWith(Routes.TOURS_ROOT) -> Routes.TOURS_ROOT
-                    currentRoute.startsWith(Routes.CHAT_LIST) -> Routes.CHAT_LIST
-                    else -> currentRoute.substringBefore("?")
+                if (isAdmin) {
+                    val selected = when {
+                        currentRoute.startsWith(Routes.ADMIN_CHATS) -> Routes.ADMIN_CHATS
+                        currentRoute.startsWith(Routes.ADMIN_HOME) -> Routes.ADMIN_HOME
+                        else -> currentRoute.substringBefore("?")
+                    }
+                    TravelKZAdminBottomBar(selected) { route ->
+                        navController.navigate(route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                } else {
+                    val selected = when {
+                        currentRoute.startsWith(Routes.TOURS_ROOT) -> Routes.TOURS_ROOT
+                        currentRoute.startsWith(Routes.CHAT_LIST) -> Routes.CHAT_LIST
+                        else -> currentRoute.substringBefore("?")
+                    }
+                    TravelKZBottomBar(selected, ::goTab)
                 }
-                TravelKZBottomBar(selected, ::goTab)
             }
         }
     ) { padding ->
@@ -96,6 +117,7 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
                     val target = when {
                         !session.onboardingDone -> Routes.ONBOARDING
                         session.user == null -> Routes.LOGIN
+                        session.user?.isAdmin == true -> Routes.ADMIN_HOME
                         else -> Routes.HOME
                     }
                     navController.navigate(target) { popUpTo(Routes.SPLASH) { inclusive = true } }
@@ -109,14 +131,13 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
             }
             composable(Routes.LOGIN) {
                 LoginScreen(
-                    demoMode = session.demoMode,
-                    onLoggedIn = { afterLogin() },
+                    onLoggedIn = { admin -> afterLogin(admin) },
                     onRegister = { navController.navigate(Routes.REGISTER) },
                     onForgot = { navController.navigate(Routes.FORGOT) }
                 )
             }
             composable(Routes.REGISTER) {
-                RegisterScreen(onLoggedIn = { afterLogin() }, onLogin = { navController.popBackStack() })
+                RegisterScreen(onLoggedIn = { afterLogin(false) }, onLogin = { navController.popBackStack() })
             }
             composable(Routes.FORGOT) { ForgotPasswordScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.HOME) {
@@ -197,7 +218,27 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
                 ChatListScreen(userId, { navController.navigate(Routes.chat(it)) }, {})
             }
             composable(Routes.CHAT, arguments = listOf(navArgument("chatId") { type = NavType.StringType })) { entry ->
-                ChatScreen(entry.arguments?.getString("chatId").orEmpty()) { navController.popBackStack() }
+                ChatScreen(
+                    chatId = entry.arguments?.getString("chatId").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                    isManager = isAdmin
+                )
+            }
+            composable(Routes.ADMIN_HOME) {
+                AdminHomeScreen(
+                    onAddTour = { navController.navigate(Routes.ADMIN_ADD_TOUR) },
+                    onChats = { navController.navigate(Routes.ADMIN_CHATS) },
+                    onTour = { navController.navigate(Routes.tourDetail(it)) }
+                )
+            }
+            composable(Routes.ADMIN_ADD_TOUR) {
+                AdminAddTourScreen(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+            composable(Routes.ADMIN_CHATS) {
+                AdminChatListScreen(onChat = { navController.navigate(Routes.chat(it)) })
             }
             composable(Routes.PROFILE) {
                 ProfileScreen(
@@ -210,6 +251,7 @@ fun TravelKZNavHost(sessionViewModel: SessionViewModel) {
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onAbout = { navController.navigate(Routes.about("about")) },
                     onSupport = { navController.navigate(Routes.chat(it)) },
+                    onAdmin = if (isAdmin) ({ navController.navigate(Routes.ADMIN_HOME) }) else null,
                     onLogout = {
                         sessionViewModel.logout()
                         navController.navigate(Routes.LOGIN) { popUpTo(Routes.HOME) { inclusive = true } }

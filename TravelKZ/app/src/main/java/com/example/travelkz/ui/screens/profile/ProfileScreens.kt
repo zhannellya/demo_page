@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Logout
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.RateReview
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material3.Button
@@ -64,6 +65,7 @@ fun ProfileScreen(
     onSettings: () -> Unit,
     onAbout: () -> Unit,
     onSupport: (String) -> Unit,
+    onAdmin: (() -> Unit)? = null,
     onLogout: () -> Unit
 ) {
     val strings = LocalStrings.current
@@ -83,9 +85,15 @@ fun ProfileScreen(
             Text(user?.fullName.orEmpty(), style = MaterialTheme.typography.titleLarge)
             Text(user?.email.orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(user?.phone.orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (user?.isAdmin == true) {
+                Text(strings.adminRole, color = MaterialTheme.colorScheme.primary)
+            }
             Button(onClick = onEdit, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(top = 8.dp)) { Text(strings.editProfile) }
         }
         Spacer(Modifier.height(16.dp))
+        if (onAdmin != null) {
+            ProfileRow(Icons.Outlined.AdminPanelSettings, strings.adminPanel, onAdmin)
+        }
         ProfileRow(Icons.Outlined.BookmarkBorder, strings.myBookings, onBookings)
         ProfileRow(Icons.Outlined.FavoriteBorder, strings.favoritePlaces, onFavorites)
         ProfileRow(Icons.Outlined.RateReview, strings.myReviews, onReviews)

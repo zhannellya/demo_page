@@ -32,7 +32,7 @@ class AuthRepository(
                 FirebaseAuth.getInstance().signInWithEmailAndPassword(normalized, password).await()
             }
         }
-        ensureDemoUser()
+        ensureAdminUser()
         val entity = userDao.getByEmail(normalized) ?: return Result.failure(IllegalArgumentException("not_found"))
         if (!PasswordHasher.verify(password, entity.passwordSalt, entity.passwordHash)) {
             return Result.failure(IllegalArgumentException("password"))
@@ -41,8 +41,6 @@ class AuthRepository(
         return Result.success(entity.toDomain())
     }
 
-    suspend fun loginDemo(): Result<User> = login(Constants.DEMO_EMAIL, Constants.DEMO_PASSWORD)
-
     suspend fun register(
         fullName: String,
         phone: String,
@@ -50,6 +48,9 @@ class AuthRepository(
         password: String
     ): Result<User> {
         val normalized = email.trim().lowercase()
+        if (normalized == Constants.ADMIN_EMAIL || normalized == Constants.LEGACY_DEMO_EMAIL) {
+            return Result.failure(IllegalStateException("reserved"))
+        }
         if (userDao.getByEmail(normalized) != null) {
             return Result.failure(IllegalStateException("exists"))
         }
@@ -70,7 +71,8 @@ class AuthRepository(
             birthDate = "",
             city = "",
             createdAt = System.currentTimeMillis(),
-            isDemo = false
+            isDemo = false,
+            isAdmin = false
         )
         userDao.upsert(entity)
         prefs.setUserId(entity.id)
@@ -84,11 +86,7 @@ class AuthRepository(
                 FirebaseAuth.getInstance().sendPasswordResetEmail(normalized).await()
             }
         }
-        return if (userDao.getByEmail(normalized) != null || normalized == Constants.DEMO_EMAIL) {
-            Result.success(Unit)
-        } else {
-            Result.success(Unit)
-        }
+        return Result.success(Unit)
     }
 
     suspend fun logout() {
@@ -116,22 +114,30 @@ class AuthRepository(
         )
     }
 
-    suspend fun ensureDemoUser() {
-        if (userDao.getByEmail(Constants.DEMO_EMAIL) != null) return
+    suspend fun ensureAdminUser() {
+        userDao.deleteByEmail(Constants.LEGACY_DEMO_EMAIL)
+        val existing = userDao.getByEmail(Constants.ADMIN_EMAIL)
+        if (existing != null) {
+            if (!existing.isAdmin) {
+                userDao.upsert(existing.copy(isAdmin = true, isDemo = false))
+            }
+            return
+        }
         val salt = PasswordHasher.newSalt()
         userDao.upsert(
             UserEntity(
-                id = Constants.DEMO_USER_ID,
-                fullName = Constants.DEMO_FULL_NAME,
-                email = Constants.DEMO_EMAIL,
-                phone = Constants.DEMO_PHONE,
-                passwordHash = PasswordHasher.hash(Constants.DEMO_PASSWORD, salt),
+                id = Constants.ADMIN_USER_ID,
+                fullName = Constants.ADMIN_FULL_NAME,
+                email = Constants.ADMIN_EMAIL,
+                phone = Constants.ADMIN_PHONE,
+                passwordHash = PasswordHasher.hash(Constants.ADMIN_PASSWORD, salt),
                 passwordSalt = salt,
-                avatarUri = "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-                birthDate = "1996-04-12",
+                avatarUri = "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+                birthDate = "",
                 city = "Алматы",
                 createdAt = System.currentTimeMillis(),
-                isDemo = true
+                isDemo = false,
+                isAdmin = true
             )
         )
     }

@@ -20,6 +20,9 @@ interface UserDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(user: UserEntity)
+
+    @Query("DELETE FROM users WHERE email = :email")
+    suspend fun deleteByEmail(email: String)
 }
 
 @Dao
@@ -71,6 +74,9 @@ interface BookingParticipantDao {
 interface ChatDao {
     @Query("SELECT * FROM chats WHERE userId = :userId ORDER BY lastMessageAt DESC")
     fun observe(userId: String): Flow<List<ChatEntity>>
+
+    @Query("SELECT * FROM chats ORDER BY lastMessageAt DESC")
+    fun observeAll(): Flow<List<ChatEntity>>
 
     @Query("SELECT * FROM chats WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): ChatEntity?

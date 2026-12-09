@@ -1,6 +1,8 @@
 package com.example.travelkz.ui.screens.booking
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,9 +17,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -44,12 +53,14 @@ import com.example.travelkz.ui.components.PriceText
 import com.example.travelkz.ui.components.TravelKZTopBar
 import com.example.travelkz.ui.l10n.LocalAppLanguage
 import com.example.travelkz.ui.l10n.LocalStrings
+import com.example.travelkz.utils.BookingDates
 import com.example.travelkz.utils.BookingPriceCalculator
 import com.example.travelkz.utils.Formatters
 import com.example.travelkz.utils.viewModelFactory
 import com.example.travelkz.viewmodel.BookingViewModel
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun BookingScreen(tourId: String, user: User, onBack: () -> Unit, onSuccess: (String) -> Unit) {
     val strings = LocalStrings.current
@@ -73,12 +84,50 @@ fun BookingScreen(tourId: String, user: User, onBack: () -> Unit, onSuccess: (St
         Text("${strings.spotsLeft}: ${tour.availableSpots}")
         Spacer(Modifier.height(8.dp))
         Text(strings.startDate, fontWeight = FontWeight.SemiBold)
-        tour.availableDates.forEach { date ->
-            FilterChip(
-                selected = state.startDate == date,
-                onClick = { vm.update { it.copy(startDate = date, error = null) } },
-                label = { Text(Formatters.isoToDisplay(date)) }
+        Text(strings.dateUntil2027, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val openDates = BookingDates.selectable(tour.availableDates)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            openDates.forEach { date ->
+                FilterChip(
+                    selected = state.startDate == date,
+                    onClick = { vm.update { it.copy(startDate = date, error = null) } },
+                    label = { Text(Formatters.isoToDisplay(date)) }
+                )
+            }
+        }
+        var showPicker by remember { mutableStateOf(false) }
+        OutlinedButton(
+            onClick = { showPicker = true },
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            shape = RoundedCornerShape(16.dp)
+        ) { Text(strings.pickCalendarDate) }
+        if (state.startDate.isNotBlank()) {
+            Text("${strings.selectDate}: ${Formatters.isoToDisplay(state.startDate)}")
+        }
+        if (showPicker) {
+            val pickerState = rememberDatePickerState(
+                initialSelectedDateMillis = BookingDates.isoToMillis(state.startDate) ?: BookingDates.todayMillis(),
+                yearRange = IntRange(2026, 2027),
+                selectableDates = object : SelectableDates {
+                    override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                        return utcTimeMillis >= BookingDates.todayMillis() && utcTimeMillis <= BookingDates.maxMillis()
+                    }
+                }
             )
+            DatePickerDialog(
+                onDismissRequest = { showPicker = false },
+                confirmButton = {
+                    TextButton(onClick = {
+                        pickerState.selectedDateMillis?.let { millis ->
+                            vm.update { it.copy(startDate = BookingDates.millisToIso(millis), error = null) }
+                        }
+                        showPicker = false
+                    }) { Text(strings.confirm) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showPicker = false }) { Text(strings.cancel) }
+                }
+            ) { DatePicker(state = pickerState) }
         }
         Stepper(strings.adultCount, state.adults) { value -> vm.update { it.copy(adults = value.coerceAtLeast(0)) } }
         Stepper(strings.childCount, state.children) { value -> vm.update { it.copy(children = value.coerceAtLeast(0)) } }

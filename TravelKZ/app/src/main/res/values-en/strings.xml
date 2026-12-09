@@ -204,4 +204,18 @@
     <string name="adult_count">Number of adults</string>
     <string name="child_count">Number of children</string>
     <string name="calculate">Calculate</string>
+    <string name="admin_panel">Admin panel</string>
+    <string name="add_tour">Add tour</string>
+    <string name="admin_chats">Client chats</string>
+    <string name="save_tour">Save tour</string>
+    <string name="pick_calendar_date">Pick a date on the calendar</string>
+    <string name="photo_attached">Photo attached</string>
+    <string name="manage_tours">Manage tours</string>
+    <string name="days_count_label">Number of days</string>
+    <string name="latitude_label">Latitude</string>
+    <string name="longitude_label">Longitude</string>
+    <string name="add_image">Add photo from gallery</string>
+    <string name="date_until_2027">You can pick dates through the end of 2027</string>
+    <string name="admin_role">Administrator</string>
+    <string name="all_conversations">All conversations</string>
 </resources>

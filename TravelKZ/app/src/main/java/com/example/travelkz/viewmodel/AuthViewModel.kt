@@ -24,7 +24,8 @@ data class AuthFormState(
     val emailError: String? = null,
     val passwordError: String? = null,
     val confirmPasswordError: String? = null,
-    val privacyError: String? = null
+    val privacyError: String? = null,
+    val isAdmin: Boolean = false
 )
 
 class AuthViewModel(
@@ -60,21 +61,7 @@ class AuthViewModel(
                 it.copy(
                     loading = false,
                     success = outcome.isSuccess,
-                    error = if (outcome.isFailure) loginError else null
-                )
-            }
-        }
-    }
-
-    fun loginDemo(loginError: String) {
-        if (_state.value.loading) return
-        viewModelScope.launch {
-            _state.update { it.copy(loading = true, error = null) }
-            val outcome = authRepository.loginDemo()
-            _state.update {
-                it.copy(
-                    loading = false,
-                    success = outcome.isSuccess,
+                    isAdmin = outcome.getOrNull()?.isAdmin == true,
                     error = if (outcome.isFailure) loginError else null
                 )
             }
@@ -118,6 +105,7 @@ class AuthViewModel(
                 it.copy(
                     loading = false,
                     success = outcome.isSuccess,
+                    isAdmin = false,
                     error = if (outcome.isFailure) registerError else null
                 )
             }
