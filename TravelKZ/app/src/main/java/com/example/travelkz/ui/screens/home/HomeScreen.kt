@@ -27,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -79,9 +78,6 @@ fun HomeScreen(
     val popular = tours.filter { it.isPopular }
     val recommended = tours.sortedByDescending { it.rating }.take(6)
     val offers = tours.filter { it.isSpecialOffer }
-    LaunchedEffect(user?.id) {
-        user?.id?.let { container.bookingRepository.seedCompletedIfNeeded(it) }
-    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Row(

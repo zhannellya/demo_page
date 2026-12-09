@@ -25,7 +25,7 @@ data class SessionState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val notificationsEnabled: Boolean = true,
     val geolocationEnabled: Boolean = true,
-    val demoMode: Boolean = true
+    val offlineCatalog: Boolean = true
 )
 
 class SessionViewModel(
@@ -43,7 +43,7 @@ class SessionViewModel(
             themeMode = session.themeMode,
             notificationsEnabled = session.notificationsEnabled,
             geolocationEnabled = session.geolocationEnabled,
-            demoMode = !authRepository.isFirebaseAvailable
+            offlineCatalog = !authRepository.isFirebaseAvailable
         )
         val userId = session.userId
         if (userId == null) flowOf(base)
@@ -51,7 +51,7 @@ class SessionViewModel(
     }.stateIn(viewModelScope, SharingStarted.Eagerly, SessionState())
 
     init {
-        viewModelScope.launch { authRepository.ensureDemoUser() }
+        viewModelScope.launch { authRepository.ensureAdminUser() }
     }
 
     fun completeOnboarding() = viewModelScope.launch { prefs.setOnboardingDone() }

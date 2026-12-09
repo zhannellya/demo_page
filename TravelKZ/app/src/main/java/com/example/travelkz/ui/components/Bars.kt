@@ -19,12 +19,14 @@ import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.rounded.ChatBubble
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -129,6 +131,34 @@ fun TravelKZBottomBar(current: String, onSelect: (String) -> Unit) {
         BottomItem(Routes.TOURS, strings.tours, Icons.Rounded.Explore, Icons.Outlined.Explore),
         BottomItem(Routes.FAVORITES, strings.favorites, Icons.Rounded.Favorite, Icons.Outlined.FavoriteBorder),
         BottomItem(Routes.CHAT_LIST, strings.chat, Icons.Rounded.ChatBubble, Icons.Outlined.ChatBubbleOutline),
+        BottomItem(Routes.PROFILE, strings.profile, Icons.Rounded.Person, Icons.Outlined.Person)
+    )
+    NavigationBar(containerColor = TealDark, contentColor = White) {
+        items.forEach { item ->
+            val selected = current == item.route
+            NavigationBarItem(
+                selected = selected,
+                onClick = { onSelect(item.route) },
+                icon = { Icon(if (selected) item.selected else item.unselected, contentDescription = item.label) },
+                label = { Text(item.label) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = White,
+                    selectedTextColor = White,
+                    unselectedIconColor = White.copy(alpha = 0.7f),
+                    unselectedTextColor = White.copy(alpha = 0.7f),
+                    indicatorColor = Color.White.copy(alpha = 0.16f)
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun TravelKZAdminBottomBar(current: String, onSelect: (String) -> Unit) {
+    val strings = LocalStrings.current
+    val items = listOf(
+        BottomItem(Routes.ADMIN_HOME, strings.manageTours, Icons.Rounded.AdminPanelSettings, Icons.Outlined.AdminPanelSettings),
+        BottomItem(Routes.ADMIN_CHATS, strings.adminChats, Icons.Rounded.ChatBubble, Icons.Outlined.ChatBubbleOutline),
         BottomItem(Routes.PROFILE, strings.profile, Icons.Rounded.Person, Icons.Outlined.Person)
     )
     NavigationBar(containerColor = TealDark, contentColor = White) {

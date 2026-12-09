@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -26,8 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
 import com.example.travelkz.di.LocalAppContainer
 import com.example.travelkz.domain.model.User
 import com.example.travelkz.ui.components.EmptyState
@@ -36,6 +41,7 @@ import com.example.travelkz.ui.components.StarPicker
 import com.example.travelkz.ui.components.TravelKZTopBar
 import com.example.travelkz.ui.l10n.LocalAppLanguage
 import com.example.travelkz.ui.l10n.LocalStrings
+import com.example.travelkz.utils.ImageStore
 import kotlinx.coroutines.launch
 
 @Composable
@@ -45,7 +51,7 @@ fun ReviewsScreen(tourId: String, user: User?, onBack: () -> Unit, onAdd: () -> 
     val reviews by container.reviewRepository.observeForTour(tourId).collectAsStateWithLifecycle(emptyList())
     var canAdd by remember { mutableStateOf(false) }
     LaunchedEffect(user?.id, tourId) {
-        canAdd = user?.let { container.bookingRepository.hasCompleted(it.id, tourId) } ?: false
+        canAdd = user != null
     }
     Column(Modifier.fillMaxSize()) {
         TravelKZTopBar(strings.reviews, onBack)
@@ -82,13 +88,14 @@ fun AddReviewScreen(tourId: String, user: User, onBack: () -> Unit) {
     val strings = LocalStrings.current
     val language = LocalAppLanguage.current
     val container = LocalAppContainer.current
+    val context = LocalContext.current
     var rating by remember { mutableIntStateOf(5) }
     var text by remember { mutableStateOf("") }
     var photo by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        uri?.let { photo = it.toString() }
+        uri?.let { photo = ImageStore.persist(context, it) }
     }
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TravelKZTopBar(strings.addReview, onBack)
@@ -96,7 +103,15 @@ fun AddReviewScreen(tourId: String, user: User, onBack: () -> Unit) {
         StarPicker(rating) { rating = it }
         OutlinedTextField(text, { text = it }, label = { Text(strings.reviewHint) }, modifier = Modifier.fillMaxWidth(), minLines = 4)
         OutlinedButton(onClick = { picker.launch("image/*") }, modifier = Modifier.fillMaxWidth()) { Text(strings.pickPhoto) }
-        if (photo.isNotBlank()) Text(photo.take(40))
+        if (photo.isNotBlank()) {
+            Text(strings.photoAttached, color = MaterialTheme.colorScheme.primary)
+            AsyncImage(
+                model = photo,
+                contentDescription = strings.gallery,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(16.dp))
+            )
+        }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(
             onClick = {
@@ -105,11 +120,6 @@ fun AddReviewScreen(tourId: String, user: User, onBack: () -> Unit) {
                     return@Button
                 }
                 scope.launch {
-                    val allowed = container.bookingRepository.hasCompleted(user.id, tourId)
-                    if (!allowed) {
-                        error = strings.reviewOnlyCompleted
-                        return@launch
-                    }
                     container.reviewRepository.add(tourId, user.id, user.fullName, user.avatarUri, rating, text, photo)
                     onBack()
                 }

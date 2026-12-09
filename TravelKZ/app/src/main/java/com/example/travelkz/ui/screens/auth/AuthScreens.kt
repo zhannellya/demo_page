@@ -13,7 +13,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +29,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.travelkz.di.LocalAppContainer
 import com.example.travelkz.ui.components.TravelKZTopBar
 import com.example.travelkz.ui.l10n.LocalStrings
-import com.example.travelkz.utils.Constants
 import com.example.travelkz.utils.viewModelFactory
 import com.example.travelkz.viewmodel.AuthViewModel
 
@@ -42,23 +40,17 @@ private fun authViewModel(): AuthViewModel {
 
 @Composable
 fun LoginScreen(
-    demoMode: Boolean,
-    onLoggedIn: () -> Unit,
+    onLoggedIn: (Boolean) -> Unit,
     onRegister: () -> Unit,
     onForgot: () -> Unit
 ) {
     val strings = LocalStrings.current
     val vm = authViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
-    LaunchedEffect(state.success) { if (state.success) onLoggedIn() }
+    LaunchedEffect(state.success) { if (state.success) onLoggedIn(state.isAdmin) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
         Text(strings.appName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Text(strings.welcomeBack, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (demoMode) {
-            Spacer(Modifier.height(8.dp))
-            Text("${strings.demoMode}: ${strings.demoLoginHint}", color = MaterialTheme.colorScheme.primary)
-            Text("${strings.demoAccount}: ${Constants.DEMO_EMAIL} / ${Constants.DEMO_PASSWORD}")
-        }
         Spacer(Modifier.height(20.dp))
         OutlinedTextField(
             value = state.email,
@@ -89,15 +81,6 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp)
         ) { Text(if (state.loading) strings.loading else strings.login) }
-        if (demoMode) {
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = { vm.loginDemo(strings.loginError) },
-                enabled = !state.loading,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp)
-            ) { Text(strings.continueAsDemo) }
-        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(strings.noAccount)
             TextButton(onClick = onRegister) { Text(strings.register) }

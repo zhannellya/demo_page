@@ -26,6 +26,9 @@ object Routes {
     const val SETTINGS = "settings"
     const val ABOUT = "about/{type}"
     const val MY_REVIEWS = "my_reviews"
+    const val ADMIN_HOME = "admin_home"
+    const val ADMIN_ADD_TOUR = "admin_add_tour"
+    const val ADMIN_CHATS = "admin_chats"
 
     fun tours(category: String? = null, region: String? = null) =
         "tours?category=${category.orEmpty()}&region=${region.orEmpty()}"
@@ -40,4 +43,5 @@ object Routes {
     fun about(type: String = "about") = "about/$type"
 
     val mainTabs = setOf(HOME, TOURS_ROOT, FAVORITES, CHAT_LIST, PROFILE)
+    val adminTabs = setOf(ADMIN_HOME, ADMIN_CHATS, PROFILE)
 }

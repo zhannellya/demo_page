@@ -10,6 +10,7 @@ import com.example.travelkz.domain.model.PaymentMethod
 import com.example.travelkz.domain.model.Tour
 import com.example.travelkz.domain.model.User
 import com.example.travelkz.domain.usecase.BookingValidation
+import com.example.travelkz.utils.BookingDates
 import com.example.travelkz.utils.BookingPriceCalculator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,7 +55,7 @@ class BookingViewModel(
         _state.update {
             it.copy(
                 tour = tour,
-                startDate = tour?.availableDates?.firstOrNull().orEmpty(),
+                startDate = tour?.availableDates?.let { BookingDates.selectable(it).firstOrNull() }.orEmpty(),
                 fullName = user.fullName,
                 phone = user.phone,
                 email = user.email
@@ -80,6 +81,7 @@ class BookingViewModel(
         val error = when {
             current.startDate.isBlank() -> emptyField
             BookingValidation.isPastDate(current.startDate) -> pastDateError
+            BookingValidation.isAfterMaxDate(current.startDate) -> pastDateError
             guests < 1 -> guestError
             guests > tour.availableSpots -> spotsError
             current.fullName.isBlank() || current.phone.isBlank() || current.email.isBlank() -> emptyField

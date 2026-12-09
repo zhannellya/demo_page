@@ -31,7 +31,8 @@ class BookingRepository(
     suspend fun get(id: String): Booking? = bookingDao.getById(id)?.toDomain()
 
     suspend fun hasCompleted(userId: String, tourId: String): Boolean =
-        bookingDao.byTourAndStatus(userId, tourId, BookingStatus.COMPLETED.name).isNotEmpty()
+        bookingDao.byTourAndStatus(userId, tourId, BookingStatus.COMPLETED.name).isNotEmpty() ||
+            bookingDao.byTourAndStatus(userId, tourId, BookingStatus.CONFIRMED.name).isNotEmpty()
 
     suspend fun create(
         tour: Tour,
@@ -49,6 +50,7 @@ class BookingRepository(
         if (guests < 1) return Result.failure(IllegalArgumentException("guests"))
         if (guests > tour.availableSpots) return Result.failure(IllegalArgumentException("spots"))
         if (BookingValidation.isPastDate(startDate)) return Result.failure(IllegalArgumentException("date"))
+        if (BookingValidation.isAfterMaxDate(startDate)) return Result.failure(IllegalArgumentException("date"))
         val total = BookingPriceCalculator.total(tour.pricePerPerson, adults, children)
         val payment = paymentService.pay(total, paymentMethod)
         if (!payment.success) return Result.failure(IllegalStateException("payment"))
@@ -98,29 +100,6 @@ class BookingRepository(
 
     suspend fun cancel(id: String) {
         bookingDao.updateStatus(id, BookingStatus.CANCELLED.name)
-    }
-
-    suspend fun seedCompletedIfNeeded(userId: String) {
-        val existing = bookingDao.byTourAndStatus(userId, "kolsai", BookingStatus.COMPLETED.name)
-        if (existing.isNotEmpty()) return
-        val booking = Booking(
-            id = "seed-completed-kolsai",
-            bookingNumber = "TKZ-2025-1001",
-            tourId = "kolsai",
-            userId = userId,
-            startDate = "2025-08-12",
-            adults = 2,
-            children = 0,
-            fullName = "Айгерім Нұрланқызы",
-            phone = "+7 701 123 45 67",
-            email = "demo@travelkz.kz",
-            comment = "",
-            paymentMethod = PaymentMethod.KASPI,
-            totalPrice = 130_000,
-            status = BookingStatus.COMPLETED,
-            createdAt = 1_723_500_000_000L
-        )
-        bookingDao.upsert(booking.toEntity())
     }
 
     suspend fun participants(bookingId: String): List<BookingParticipant> =

@@ -21,6 +21,9 @@ class ChatRepository(
     fun observeChats(userId: String): Flow<List<Chat>> =
         chatDao.observe(userId).map { list -> list.map { it.toDomain() } }
 
+    fun observeAllChats(): Flow<List<Chat>> =
+        chatDao.observeAll().map { list -> list.map { it.toDomain() } }
+
     fun observeMessages(chatId: String): Flow<List<Message>> =
         messageDao.observe(chatId).map { list -> list.map { it.toDomain() } }
 
@@ -85,6 +88,28 @@ class ChatRepository(
             chat.copy(
                 lastMessage = replyText,
                 lastMessageAt = reply.createdAt,
+                unreadCount = chat.unreadCount + 1,
+                managerOnline = true
+            )
+        )
+    }
+
+    suspend fun sendManagerMessage(chatId: String, text: String, imageUri: String = "") {
+        val chat = chatDao.getById(chatId) ?: return
+        val message = Message(
+            id = UUID.randomUUID().toString(),
+            chatId = chatId,
+            sender = MessageSender.MANAGER,
+            text = text,
+            imageUri = imageUri,
+            createdAt = System.currentTimeMillis(),
+            isRead = false
+        )
+        messageDao.insert(message.toEntity())
+        chatDao.upsert(
+            chat.copy(
+                lastMessage = text.ifBlank { "📷" },
+                lastMessageAt = message.createdAt,
                 unreadCount = chat.unreadCount + 1,
                 managerOnline = true
             )

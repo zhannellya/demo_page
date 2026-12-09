@@ -16,7 +16,8 @@ private fun img(tourId: String, vararg urls: String) =
 private fun days(vararg items: Triple<Int, LocalizedText, LocalizedText>) =
     items.map { TourDay(it.first, it.second, it.third) }
 
-private fun dates(vararg values: String) = values.toList()
+private fun dates(vararg values: String) =
+    com.example.travelkz.utils.BookingDates.extendThrough2027(values.toList())
 
 object DemoTours {
     val tours: List<Tour> = listOf(
@@ -407,6 +408,221 @@ object DemoTours {
             dates = dates("2026-07-06", "2026-07-20", "2026-08-03", "2026-08-17"),
             popular = true,
             offer = true
+        ),
+        tour(
+            id = "khantengri",
+            name = L("Хан Тәңірі экспедициясы", "Экспедиция Хан-Тенгри", "Khan Tengri expedition"),
+            regionId = Region.ALMATY_REGION,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 7,
+            price = 320_000,
+            rating = 4.9f,
+            reviews = 41,
+            images = img(
+                "khantengri",
+                "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Хан Тәңірі — Тянь-Шаньның ең әдемі шыңдарының бірі. Базалық лагерь, мұздықтар және 7000 метрге жуық биіктік. Тек тәжірибелі альпинистерге.",
+                "Хан-Тенгри — один из красивейших пиков Тянь-Шаня: базовый лагерь, ледники и почти 7000 метров. Для опытных альпинистов.",
+                "Khan Tengri is one of the Tian Shan's most striking peaks — base camp, glaciers and nearly 7,000 m. For experienced climbers."
+            ),
+            lat = 42.2106, lng = 80.1754,
+            location = L("Хан Тәңірі, Алматы облысы", "Хан-Тенгри, Алматинская область", "Khan Tengri, Almaty Region"),
+            program = days(
+                Triple(1, L("Қарқара", "Каркара", "Karkara"), L("Жиын, жүк, шекаралық аймақ.", "Сбор, груз, приграничная зона.", "Gathering, gear and the border zone.")),
+                Triple(2, L("Базалық лагерь", "Базовый лагерь", "Base camp"), L("Мұздыққа көшу.", "Переход к леднику.", "Move onto the glacier.")),
+                Triple(3, L("Акклиматизация", "Акклиматизация", "Acclimatization"), L("Жоғары лагерьге шығу.", "Выход в высокий лагерь.", "Climb to a high camp.")),
+                Triple(4, L("Жота", "Гребень", "Ridge"), L("Техникалық учаске.", "Технический участок.", "Technical ridge section.")),
+                Triple(5, L("Шолу", "Обзор", "Viewpoint"), L("Хан Тәңірі көрінісі.", "Вид на Хан-Тенгри.", "Khan Tengri viewpoint.")),
+                Triple(6, L("Түсу", "Спуск", "Descent"), L("Базаға оралу.", "Возврат в базу.", "Return to base.")),
+                Triple(7, L("Қайту", "Возвращение", "Return"), L("Алматыға жол.", "Дорога в Алматы.", "Road back to Almaty."))
+            ),
+            included = listOf(L("Гид-альпинист", "Гид-альпинист", "Climbing guide"), L("Палатка", "Палатки", "Tents"), L("Ас", "Питание", "Meals"), L("Рация", "Рации", "Radios")),
+            excluded = listOf(L("Жеке жабдық", "Личное снаряжение", "Personal climbing gear"), L("Сақтандыру plus", "Расширенная страховка", "Extra insurance")),
+            packing = listOf(L("Мысықтар", "Кошки", "Crampons"), L("Шлем", "Каска", "Helmet"), L("Пуховик", "Пуховик", "Down jacket")),
+            safety = listOf(L("Тек гидпен жүріңіз", "Только с гидом", "Stay with the guide"), L("Биіктік ауруын қадағалаңыз", "Следите за высотной болезнью", "Watch for altitude sickness")),
+            organizer = Organizers.altai,
+            spots = 6,
+            dates = dates("2027-07-10", "2027-07-24", "2027-08-07"),
+            popular = true
+        ),
+        tour(
+            id = "bigalmaty",
+            name = L("Үлкен Алматы шыңы", "Пик Большой Алматинский", "Big Almaty Peak"),
+            regionId = Region.ALMATY_CITY,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 1,
+            price = 28_000,
+            rating = 4.8f,
+            reviews = 156,
+            images = img(
+                "bigalmaty",
+                "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Үлкен Алматы шыңы (3684 м) — қала маңындағы классикалық трек. Үлкен Алматы көлінен басталып, альпілік шалғындар мен қарлы жотаға шығады.",
+                "Пик Большой Алматинский (3684 м) — классический трек у города: от БАО через альпийские луга к снежному гребню.",
+                "Big Almaty Peak (3,684 m) is a classic day trek from Big Almaty Lake through alpine meadows to a snowy ridge."
+            ),
+            lat = 43.0500, lng = 76.9850,
+            location = L("Үлкен Алматы көлі, Алматы", "БАО, Алматы", "Big Almaty Lake, Almaty"),
+            program = days(
+                Triple(1, L("Көл — шың — қала", "Озеро — пик — город", "Lake — peak — city"), L("Таңертең шығу, 6–8 сағат трек, кешке Алматы.", "Утренний старт, 6–8 часов трека, вечером город.", "Morning start, 6–8 hour trek, evening return."))
+            ),
+            included = listOf(L("Көлік", "Транспорт", "Transport"), L("Гид", "Гид", "Guide")),
+            excluded = listOf(L("Тамақ", "Питание", "Meals")),
+            packing = listOf(L("Трекинг таяқшалары", "Палки", "Trekking poles"), L("Желқағар", "Ветровка", "Windbreaker"), L("Су 1.5 л", "Вода 1.5 л", "1.5 L water")),
+            safety = listOf(L("Ауа райы тез өзгереді", "Погода меняется быстро", "Weather changes fast"), L("Жолдан шықпаңыз", "Не сходите с тропы", "Stay on the trail")),
+            organizer = Organizers.nomad,
+            spots = 12,
+            dates = dates("2026-12-20", "2027-05-15", "2027-06-12", "2027-07-10"),
+            popular = true
+        ),
+        tour(
+            id = "turgen",
+            name = L("Түрген шатқалы және сарқырамалар", "Ущелье Тургень", "Turgen Gorge"),
+            regionId = Region.ALMATY_REGION,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 2,
+            price = 45_000,
+            rating = 4.7f,
+            reviews = 98,
+            images = img(
+                "turgen",
+                "https://images.unsplash.com/photo-1432405972618-c60b0225b8c9?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Түрген — Іле Алатауындағы жасыл шатқал. Аюлы сарқырама, ыстық бұлақтар және тау өзенінің бойымен серуен.",
+                "Тургень — зелёное ущелье Иле Алатау: Медвежий водопад, горячие источники и тропа вдоль горной реки.",
+                "Turgen is a green Ile Alatau gorge with Bear waterfall, hot springs and a river trail."
+            ),
+            lat = 43.2667, lng = 77.6000,
+            location = L("Түрген, Алматы облысы", "Тургень, Алматинская область", "Turgen, Almaty Region"),
+            program = days(
+                Triple(1, L("Сарқырама", "Водопад", "Waterfall"), L("Аюлы сарқырамаға жаяу шығу, кешкі асу.", "Пеший выход к Медвежьему водопаду.", "Hike to Bear waterfall and overnight.")),
+                Triple(2, L("Бұлақтар және қайту", "Источники и возврат", "Springs and return"), L("Ыстық бұлақ, Алматыға оралу.", "Горячие ключи и дорога в Алматы.", "Hot springs and return to Almaty."))
+            ),
+            included = listOf(L("Көлік", "Транспорт", "Transport"), L("Гид", "Гид", "Guide"), L("Тұрғын үй", "Проживание", "Stay")),
+            excluded = listOf(L("Кешкі ас", "Ужин", "Dinner")),
+            packing = listOf(L("Жаңбырқағар", "Дождевик", "Rain jacket"), L("Резеңке етік", "Резиновые сапоги", "Rubber boots")),
+            safety = listOf(L("Тас жолда абайлаңыз", "Осторожно на мокрых камнях", "Watch wet rocks")),
+            organizer = Organizers.nomad,
+            spots = 14,
+            dates = dates("2027-05-08", "2027-05-22", "2027-06-05", "2027-06-19")
+        ),
+        tour(
+            id = "tuyuksu",
+            name = L("Тұйықсу мұздығы", "Ледник Туюк-Су", "Tuyuksu Glacier"),
+            regionId = Region.ALMATY_CITY,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 2,
+            price = 55_000,
+            rating = 4.8f,
+            reviews = 74,
+            images = img(
+                "tuyuksu",
+                "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Тұйықсу — Шымбұлақ үстіндегі мұздық. Альпілік лагерь, қарлы асу және Алматының ең жақын мұздық пейзажы.",
+                "Туюк-Су — ледник над Шымбулаком: альпийский лагерь, снежный перевал и ближайший ледниковый пейзаж Алматы.",
+                "Tuyuksu is the glacier above Shymbulak — alpine hut, snow pass and Almaty's closest ice landscape."
+            ),
+            lat = 43.0505, lng = 77.0800,
+            location = L("Тұйықсу, Алматы", "Туюк-Су, Алматы", "Tuyuksu, Almaty"),
+            program = days(
+                Triple(1, L("Шымбұлақ — лагерь", "Шымбулак — лагерь", "Shymbulak — hut"), L("Канат жолы, мұздыққа жаяу.", "Канатка и подход к леднику.", "Cable car and glacier approach.")),
+                Triple(2, L("Мұздық және қайту", "Ледник и возврат", "Glacier and return"), L("Мұз үстінде серуен, қалаға оралу.", "Прогулка по льду, возврат в город.", "Ice walk and return to the city."))
+            ),
+            included = listOf(L("Канат жолы", "Канатная дорога", "Cable car"), L("Гид", "Гид", "Guide"), L("Каска", "Каска", "Helmet")),
+            excluded = listOf(L("Мысықтар жалға алу", "Аренда кошек", "Crampon rental")),
+            packing = listOf(L("Күннен қорғаныс", "Защита от солнца", "Sun protection"), L("Жылы қолғап", "Перчатки", "Gloves")),
+            safety = listOf(L("Жрықтарға жақындамаңыз", "Не подходите к трещинам", "Stay away from crevasses")),
+            organizer = Organizers.nomad,
+            spots = 10,
+            dates = dates("2027-06-06", "2027-06-20", "2027-07-04", "2027-07-18"),
+            popular = true
+        ),
+        tour(
+            id = "zhongar",
+            name = L("Жоңғар Алатауы", "Джунгарский Алатау", "Zhongar Alatau"),
+            regionId = Region.ZHETISU,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 4,
+            price = 140_000,
+            rating = 4.8f,
+            reviews = 53,
+            images = img(
+                "zhongar",
+                "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Жоңғар Алатауы — Жетісудағы жабайы жота. Көлдер, мұздықтар және сирек туристер. Тың табиғатқа арналған төрт күндік жорық.",
+                "Джунгарский Алатау — дикий хребет Жетысу: озёра, ледники и мало туристов. Четыре дня по нетронутой природе.",
+                "Zhongar Alatau is Zhetisu's wild range — lakes, glaciers and few tourists on a four-day trek."
+            ),
+            lat = 45.0500, lng = 80.0000,
+            location = L("Жоңғар Алатауы, Жетісу", "Джунгарский Алатау, Жетысу", "Zhongar Alatau, Zhetisu"),
+            program = days(
+                Triple(1, L("Талдықорған — лагерь", "Талдыкорган — лагерь", "Taldykorgan — camp"), L("Тау жолы, алғашқы лагерь.", "Горная дорога и первый лагерь.", "Mountain road and first camp.")),
+                Triple(2, L("Көлдер", "Озёра", "Lakes"), L("Жоғары көлдерге шығу.", "Подъём к верхним озёрам.", "Hike to the upper lakes.")),
+                Triple(3, L("Жота", "Хребет", "Ridge"), L("Шолу нүктесі, мұздық.", "Смотровая и ледник.", "Ridge viewpoint and glacier.")),
+                Triple(4, L("Қайту", "Возвращение", "Return"), L("Талдықорғанға оралу.", "Возврат в Талдыкорган.", "Return to Taldykorgan."))
+            ),
+            included = listOf(L("Көлік", "Транспорт", "Transport"), L("Палатка", "Палатки", "Tents"), L("Ас", "Питание", "Meals"), L("Гид", "Гид", "Guide")),
+            excluded = listOf(L("Жеке ұйқы қап", "Спальник", "Sleeping bag")),
+            packing = listOf(L("Трекинг етік", "Треккинговые ботинки", "Hiking boots"), L("Жылы қабат", "Тёплый слой", "Warm layer")),
+            safety = listOf(L("Аю аймағы — тамақты сақтаңыз", "Медвежий район — храните еду", "Bear country — store food well")),
+            organizer = Organizers.altai,
+            spots = 8,
+            dates = dates("2027-07-03", "2027-07-17", "2027-08-07"),
+            offer = true
+        ),
+        tour(
+            id = "aksuzhabagly",
+            name = L("Ақсу-Жабағылы таулары", "Горы Аксу-Жабаглы", "Aksu-Zhabagly mountains"),
+            regionId = Region.TURKISTAN,
+            categoryId = Category.MOUNTAINS,
+            daysCount = 3,
+            price = 95_000,
+            rating = 4.7f,
+            reviews = 66,
+            images = img(
+                "aksuzhabagly",
+                "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=80",
+                "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80"
+            ),
+            description = L(
+                "Ақсу-Жабағылы — Қазақстанның ең көне қорығы. Тау шатқалдары, арқарлар мен сирек өсімдіктер. Үш күндік эко-жорық.",
+                "Аксу-Жабаглы — старейший заповедник Казахстана: ущелья, архары и редкие растения. Трёхдневный эко-поход.",
+                "Aksu-Zhabagly is Kazakhstan's oldest reserve — gorges, argali and rare plants on a three-day eco trek."
+            ),
+            lat = 42.3333, lng = 70.6167,
+            location = L("Ақсу-Жабағылы, Түркістан облысы", "Аксу-Жабаглы, Туркестанская область", "Aksu-Zhabagly, Turkistan Region"),
+            program = days(
+                Triple(1, L("Қорық кіреберісі", "Въезд в заповедник", "Reserve entrance"), L("Кіру рұқсаты, төменгі шатқал.", "Пропуск и нижнее ущелье.", "Permit and lower gorge.")),
+                Triple(2, L("Ақсу шатқалы", "Ущелье Аксу", "Aksu gorge"), L("Терен каньон, құстар.", "Глубокий каньон и птицы.", "Deep canyon and birdwatching.")),
+                Triple(3, L("Қайту", "Возвращение", "Return"), L("Шымкентке жол.", "Дорога на Шымкент.", "Road to Shymkent."))
+            ),
+            included = listOf(L("Рұқсат", "Пропуск", "Permit"), L("Гид-эколог", "Гид-эколог", "Ecology guide"), L("Көлік", "Транспорт", "Transport"), L("Тұрғын үй", "Проживание", "Stay")),
+            excluded = listOf(L("Жеке бинокль", "Бинокль", "Binoculars")),
+            packing = listOf(L("Бинокль", "Бинокль", "Binoculars"), L("Жайлы аяқ киім", "Удобная обувь", "Comfortable shoes")),
+            safety = listOf(L("Жолдан шықпаңыз", "Не сходите с тропы", "Stay on marked trails"), L("Жануарларды мазаламаңыз", "Не беспокойте животных", "Do not disturb wildlife")),
+            organizer = Organizers.steppe,
+            spots = 10,
+            dates = dates("2027-04-17", "2027-05-08", "2027-05-22", "2027-09-11")
         ),
         tour(
             id = "tamgaly",

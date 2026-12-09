@@ -9,5 +9,6 @@ data class User(
     val birthDate: String = "",
     val city: String = "",
     val createdAt: Long = System.currentTimeMillis(),
-    val isDemo: Boolean = false
+    val isDemo: Boolean = false,
+    val isAdmin: Boolean = false
 )

@@ -15,7 +15,8 @@ data class UserEntity(
     val birthDate: String,
     val city: String,
     val createdAt: Long,
-    val isDemo: Boolean
+    val isDemo: Boolean,
+    val isAdmin: Boolean = false
 )
 
 @Entity(tableName = "favorites", primaryKeys = ["userId", "tourId"])

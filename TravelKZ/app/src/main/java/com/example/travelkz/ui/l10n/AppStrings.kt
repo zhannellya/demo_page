@@ -209,7 +209,21 @@ data class AppStrings(
     val selectDate: String,
     val adultCount: String,
     val childCount: String,
-    val calculate: String
+    val calculate: String,
+    val adminPanel: String,
+    val addTour: String,
+    val adminChats: String,
+    val saveTour: String,
+    val pickCalendarDate: String,
+    val photoAttached: String,
+    val manageTours: String,
+    val daysCountLabel: String,
+    val latitudeLabel: String,
+    val longitudeLabel: String,
+    val addImage: String,
+    val dateUntil2027: String,
+    val adminRole: String,
+    val allConversations: String
 ) {
     companion object {
         val kk = AppStrings(
@@ -415,7 +429,21 @@ data class AppStrings(
             selectDate = "Күнді таңдау",
             adultCount = "Ересектер саны",
             childCount = "Балалар саны",
-            calculate = "Есептеу"
+            calculate = "Есептеу",
+            adminPanel = "Әкімші панелі",
+            addTour = "Тур қосу",
+            adminChats = "Клиент чаттары",
+            saveTour = "Турды сақтау",
+            pickCalendarDate = "Күнтізбеден күн таңдау",
+            photoAttached = "Фото қосылды",
+            manageTours = "Турларды басқару",
+            daysCountLabel = "Күн саны",
+            latitudeLabel = "Ендік",
+            longitudeLabel = "Бойлық",
+            addImage = "Галереядан фото қосу",
+            dateUntil2027 = "Күнді 2027 жылдың соңына дейін таңдауға болады",
+            adminRole = "Әкімші",
+            allConversations = "Барлық әңгімелер"
         )
 
         val ru = AppStrings(
@@ -621,7 +649,21 @@ data class AppStrings(
             selectDate = "Выбрать дату",
             adultCount = "Число взрослых",
             childCount = "Число детей",
-            calculate = "Рассчитать"
+            calculate = "Рассчитать",
+            adminPanel = "Панель администратора",
+            addTour = "Добавить тур",
+            adminChats = "Чаты клиентов",
+            saveTour = "Сохранить тур",
+            pickCalendarDate = "Выбрать дату в календаре",
+            photoAttached = "Фото добавлено",
+            manageTours = "Управление турами",
+            daysCountLabel = "Число дней",
+            latitudeLabel = "Широта",
+            longitudeLabel = "Долгота",
+            addImage = "Добавить фото из галереи",
+            dateUntil2027 = "Дату можно выбрать до конца 2027 года",
+            adminRole = "Администратор",
+            allConversations = "Все диалоги"
         )
 
         val en = AppStrings(
@@ -827,7 +869,21 @@ data class AppStrings(
             selectDate = "Select date",
             adultCount = "Number of adults",
             childCount = "Number of children",
-            calculate = "Calculate"
+            calculate = "Calculate",
+            adminPanel = "Admin panel",
+            addTour = "Add tour",
+            adminChats = "Client chats",
+            saveTour = "Save tour",
+            pickCalendarDate = "Pick a date on the calendar",
+            photoAttached = "Photo attached",
+            manageTours = "Manage tours",
+            daysCountLabel = "Number of days",
+            latitudeLabel = "Latitude",
+            longitudeLabel = "Longitude",
+            addImage = "Add photo from gallery",
+            dateUntil2027 = "You can pick dates through the end of 2027",
+            adminRole = "Administrator",
+            allConversations = "All conversations"
         )
 
         fun forLanguage(language: AppLanguage): AppStrings = when (language) {

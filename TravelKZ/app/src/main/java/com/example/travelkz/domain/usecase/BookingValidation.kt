@@ -37,4 +37,6 @@ object BookingValidation {
             true
         }
     }
+
+    fun isAfterMaxDate(isoDate: String): Boolean = isoDate > "2027-12-31"
 }

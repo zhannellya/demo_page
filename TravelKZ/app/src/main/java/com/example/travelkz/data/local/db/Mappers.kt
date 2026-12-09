@@ -13,7 +13,7 @@ import com.example.travelkz.domain.model.PaymentMethod
 import com.example.travelkz.domain.model.Review
 import com.example.travelkz.domain.model.User
 
-fun UserEntity.toDomain() = User(id, fullName, email, phone, avatarUri, birthDate, city, createdAt, isDemo)
+fun UserEntity.toDomain() = User(id, fullName, email, phone, avatarUri, birthDate, city, createdAt, isDemo, isAdmin)
 
 fun FavoriteEntity.toDomain() = Favorite(userId, tourId, createdAt)
 
