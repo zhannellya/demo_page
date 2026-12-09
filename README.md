@@ -1,7 +1,15 @@
-# ADOPTME — Приюты животных
+# demo_page
 
-Android-приложение на Kotlin и Jetpack Compose: приюты, избранное, поиск и заявки на усыновление.
+## TravelKZ
 
-Откройте папку **`AdoptMe/`** в Android Studio и запустите модуль `app` на эмуляторе или телефоне (minSdk 26).
+Қазақстан турларына арналған Android қосымшасы (Kotlin, Jetpack Compose).
 
-Подробности, офлайн-вход и сборка `gradlew.bat assembleDebug` — в [`AdoptMe/README.md`](AdoptMe/README.md).
+Android Studio-да **`TravelKZ/`** қалтасын ашыңыз. minSdk 24.
+
+Demo аккаунт: `demo@travelkz.kz` / `123456`
+
+Толығырақ: [`TravelKZ/README.md`](TravelKZ/README.md)
+
+## AdoptMe
+
+Жануарлар паналарына арналған алдыңғы Android қосымшасы: [`AdoptMe/README.md`](AdoptMe/README.md)
