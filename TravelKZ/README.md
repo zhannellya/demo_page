@@ -34,7 +34,8 @@ Android параметрлері: minSdk 24, compileSdk 35, targetSdk 35, JDK 17
 5. Егер `build.gradle.kts` ішінде `plugins` / `id(...)` қызыл болып, Problems терезесінде `kotlin-script-runtime` немесе `KJvmCompiledScriptNio` шықса:
    - **File → Invalidate Caches… → Invalidate and Restart**
    - Қайта ашылған соң **Sync Project with Gradle Files**
-6. Gradle wrapper **8.11.1**, AGP **8.8.2**, Kotlin **2.0.21**. Sync Gradle 8.11.1 жүктегенше күтіңіз.
+6. Gradle wrapper **8.4**, AGP **8.3.0**, Kotlin **1.9.24** (Android Studio Iguana / AGP 8.3.0 дейін). Sync Gradle 8.4 жүктегенше күтіңіз.
+7. Studio AGP-ны 8.8-ге көтеруді ұсынса — **Don't remind me again** / **Cancel**. Бұл Studio үшін максимум **8.3.0**.
 
 Эмуляторда қосымша жұмыс істеп тұрса да, IDE highlight қатесі APK-ны бұзбайды. Sync сәтті болған соң `id("…")` жасыл болады.
 
