@@ -35,6 +35,16 @@ Android параметрлері: minSdk 24, compileSdk 35, targetSdk 35, JDK 17
 
 Эмулятор немесе телефонды қосып, `app` конфигурациясын Run етіңіз.
 
+Егер Android Studio **Default Activity not found** деп шықса:
+
+1. **File → Sync Project with Gradle Files**
+2. **Run → Edit Configurations → app**
+3. Launch өрісін **Specified Activity** етіп қойыңыз
+4. Activity: `com.example.travelkz.MainActivity`
+5. Apply → Run
+
+Эмуляторда ескі **ADOPTME** белгішесі көрінсе, ол алдыңғы жоба. TravelKZ сәтті орнатылған соң **TravelKZ** белгішесі шығады.
+
 Терминалдан:
 
 ```bat
