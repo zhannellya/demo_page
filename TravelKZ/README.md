@@ -27,9 +27,16 @@ Android параметрлері: minSdk 24, compileSdk 35, targetSdk 35, JDK 17
 ## Android Studio-да ашу жолы
 
 1. Android Studio-ны ашыңыз (Windows).
-2. **File → Open** арқылы осы репозиторийдегі `TravelKZ` қалтасын таңдаңыз.
-3. Gradle Sync аяқталғанша күтіңіз.
-4. JDK 17 орнатылғанын тексеріңіз: **Settings → Build → Gradle → Gradle JDK**.
+2. **File → Open** арқылы осы репозиторийдегі `TravelKZ` қалтасын таңдаңыз (репозиторий түбірі емес).
+3. **Settings → Build, Execution, Deployment → Build Tools → Gradle**
+   - **Gradle JDK:** `jbr-17` немесе JDK 17 (embedded JDK 21 емес).
+4. **File → Sync Project with Gradle Files**
+5. Егер `build.gradle.kts` ішінде `plugins` / `id(...)` қызыл болып, Problems терезесінде `kotlin-script-runtime` немесе `KJvmCompiledScriptNio` шықса:
+   - **File → Invalidate Caches… → Invalidate and Restart**
+   - Қайта ашылған соң **Sync Project with Gradle Files**
+6. Gradle wrapper **8.11.1**, AGP **8.8.2**, Kotlin **2.0.21**. Sync Gradle 8.11.1 жүктегенше күтіңіз.
+
+Эмуляторда қосымша жұмыс істеп тұрса да, IDE highlight қатесі APK-ны бұзбайды. Sync сәтті болған соң `id("…")` жасыл болады.
 
 ## Жобаны іске қосу жолы
 
